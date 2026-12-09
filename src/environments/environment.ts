@@ -1,15 +1,8 @@
-// This file can be replaced during build by using the `fileReplacements` array.
-// `ng build ---prod` replaces `environment.ts` with `environment.prod.ts`.
-// The list of file replacements can be found in `angular.json`.
-
-export const environment = {
-  production: false
-};
-
-/*
- * In development mode, to ignore zone related error stack frames such as
- * `zone.run`, `zoneDelegate.invokeTask` for easier debugging, you can
- * import the following file, but please comment it out in production mode
- * because it will have performance impact when throw error
+/**
+ * Build-time settings. The development build uses this file; the production build swaps in
+ * `environment.production.ts` (see `fileReplacements` in angular.json).
  */
-// import 'zone.js/dist/zone-error';  // Included with Angular CLI.
+export const environment = {
+  // Endpoint of poc-graphql-simple-blog. The API allows this client's origin (http://localhost:4200) by default.
+  graphqlUrl: 'http://localhost:8080/graphql',
+};

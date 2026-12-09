@@ -1,0 +1,12 @@
+.removeButton {
+  float: right;
+  padding: 5px 10px;
+  color: #fff;
+  cursor: pointer;
+  border: 0;
+  background: lightcoral;
+}
+
+.removeButton:hover {
+  background-color: lightpink;
+}

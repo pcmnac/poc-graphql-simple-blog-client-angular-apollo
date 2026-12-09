@@ -1,0 +1,22 @@
+@let current = state();
+@if (!current || current.loading) {
+  <p>Loading...</p>
+} @else if (current.error) {
+  <p role="alert">Error :(</p>
+} @else if (!current.data) {
+  <p>Post not found.</p>
+} @else {
+  @let post = current.data;
+  <div>
+    <h2>{{ post.title }}</h2>
+    <p class="post-body">{{ post.body }}</p>
+    <a routerLink="/">Back</a>
+    <h4>Add Comment:</h4>
+    <app-comment-form [postId]="post.id" (added)="refetch()" />
+    <h4>Comments:</h4>
+    @for (c of comments(); track c.id) {
+      <app-comment [comment]="c" (removed)="refetch()" />
+    }
+    <a routerLink="/">Back</a>
+  </div>
+}
